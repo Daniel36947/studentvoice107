@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Escala de Likert | Student Voice 107</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+.header{
+    background:#007bff;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.header h1{
+    margin:0;
+    font-size:30px;
+}
+
+.header p{
+    margin-top:8px;
+    font-size:15px;
+}
+
+.container{
+    max-width:1100px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    text-align:center;
+}
+
+th{
+    background:#007bff;
+    color:white;
+    padding:12px;
+    border:1px solid #ccc;
+}
+
+td{
+    border:1px solid #ccc;
+    padding:12px;
+}
+
+.pregunta{
+    text-align:left;
+    font-weight:bold;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+button{
+    margin-top:20px;
+    width:100%;
+    padding:15px;
+    border:none;
+    background:green;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+.mensaje{
+    display:none;
+    margin-top:20px;
+    background:#d4edda;
+    color:#155724;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>STUDENT VOICE 107</h1>
+    <p>Escala de Likert sobre el sistema de Quejas y Sugerencias</p>
+</div>
+
+<div class="container">
+
+<table>
+
+<tr>
+    <th>Pregunta</th>
+    <th>1<br>Totalmente en desacuerdo</th>
+    <th>2<br>En desacuerdo</th>
+    <th>3<br>Neutral</th>
+    <th>4<br>De acuerdo</th>
+    <th>5<br>Totalmente de acuerdo</th>
+</tr>
+
+<tr>
+    <td class="pregunta">
+        El sistema Student Voice 107 es fácil de utilizar.
+    </td>
+
+    <td><input type="radio" name="p1"></td>
+    <td><input type="radio" name="p1"></td>
+    <td><input type="radio" name="p1"></td>
+    <td><input type="radio" name="p1"></td>
+    <td><input type="radio" name="p1"></td>
+</tr>
+
+<tr>
+    <td class="pregunta">
+        Me siento seguro al expresar una queja o sugerencia.
+    </td>
+
+    <td><input type="radio" name="p2"></td>
+    <td><input type="radio" name="p2"></td>
+    <td><input type="radio" name="p2"></td>
+    <td><input type="radio" name="p2"></td>
+    <td><input type="radio" name="p2"></td>
+</tr>
+
+<tr>
+    <td class="pregunta">
+        Las quejas estudiantiles deberían tomarse más en cuenta.
+    </td>
+
+    <td><input type="radio" name="p3"></td>
+    <td><input type="radio" name="p3"></td>
+    <td><input type="radio" name="p3"></td>
+    <td><input type="radio" name="p3"></td>
+    <td><input type="radio" name="p3"></td>
+</tr>
+
+<tr>
+    <td class="pregunta">
+        La plataforma ayuda a mejorar la comunicación escolar.
+    </td>
+
+    <td><input type="radio" name="p4"></td>
+    <td><input type="radio" name="p4"></td>
+    <td><input type="radio" name="p4"></td>
+    <td><input type="radio" name="p4"></td>
+    <td><input type="radio" name="p4"></td>
+</tr>
+
+<tr>
+    <td class="pregunta">
+        Recomendaría Student Voice 107 a otros estudiantes.
+    </td>
+
+    <td><input type="radio" name="p5"></td>
+    <td><input type="radio" name="p5"></td>
+    <td><input type="radio" name="p5"></td>
+    <td><input type="radio" name="p5"></td>
+    <td><input type="radio" name="p5"></td>
+</tr>
+
+</table>
+
+<button onclick="enviarEncuesta()">
+    Enviar respuestas
+</button>
+
+<div class="mensaje" id="mensaje">
+    Respuestas enviadas correctamente.
+</div>
+
+</div>
+
+<script>
+
+function enviarEncuesta(){
+    document.getElementById("mensaje").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>

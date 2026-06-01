@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin - Student Voice 107</title>
+
+<!-- Tipografía Moderna Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- VARIABLES DE DISEÑO PREMIUM --- */
+:root {
+    --bg-dark: #0f172a;        /* Azul pizarra muy oscuro */
+    --bg-card: #1e293b;        /* Color gris azulado para las tarjetas */
+    --primary: #3b82f6;        /* Azul eléctrico profesional */
+    --primary-hover: #1d4ed8;  
+    --queja-color: #f59e0b;    /* Ámbar/Naranja para quejas */
+    --sugerencia-color: #10b981;/* Esmeralda para sugerencias */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Encabezado del Panel con espacio para el botón de mensajería */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    margin: 0;
+    background: linear-gradient(to right, #3b82f6, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- BOTÓN DE REDIRECCIÓN A MENSAJERÍA --- */
+.btn-mensajeria {
+    background: #00a884; /* Verde WhatsApp */
+    color: white;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none; /* Quita el subrayado de enlace */
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+    box-shadow: 0 4px 6px -1px rgba(0, 168, 132, 0.2);
+}
+
+.btn-mensajeria:hover {
+    background: #008f72;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 168, 132, 0.3);
+}
+
+/* --- VISTA DE LOGIN ESTILIZADA --- */
+.login {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    max-width: 360px;
+    margin: 100px auto 0 auto;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.login h2 {
+    font-size: 26px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    background: #0f172a;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* --- BOTONES MODERNOS --- */
+button {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-entrar {
+    background: var(--primary);
+    color: white;
+    width: 100%;
+}
+
+.btn-entrar:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+/* Contenedor de filtros de navegación */
+.nav-filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.btn-filter {
+    background: #334155;
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-filter:hover {
+    background: #475569;
+    transform: translateY(-2px);
+}
+
+/* --- TARJETAS DE REPORTE (DINÁMICAS) --- */
+.card {
+    background: var(--bg-card);
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+    border-left: 6px solid var(--primary);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.card.queja-style { border-left-color: var(--queja-color); }
+.card.sugerencia-style { border-left-color: var(--sugerencia-color); }
+
+.tipo {
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.queja-style .tipo { color: var(--queja-color); }
+.sugerencia-style .tipo { color: var(--sugerencia-color); }
+
+.maestro-box {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px dashed rgba(59, 130, 246, 0.4);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #93c5fd;
+    font-weight: 500;
+}
+
+.card p {
+    margin: 8px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.card p b { color: var(--text-main); font-weight: 600; }
+
+.meta-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #334155;
+}
+
+.fecha-text { font-size: 13px; color: var(--text-muted); }
+
+.delete {
+    background: #ef4444;
+    color: white;
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+.delete:hover { background: #b91c1c; }
+
+.no-data {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 40px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px dashed #334155;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SECCIÓN DE LOGIN -->
+    <div id="login" class="login">
+        <h2>🔒 Panel Admin</h2>
+        <input type="password" id="password" placeholder="Contraseña de acceso">
+        <button class="btn-entrar" onclick="entrar()">Iniciar Sesión</button>
+    </div>
+
+    <!-- PANEL PRINCIPAL -->
+    <div id="panel" style="display:none;">
+        
+        <!-- ENCABEZADO CON BOTÓN DE ENLACE DIRECTO -->
+        <div class="panel-header">
+            <h1>📊 Centro de Control Estudiantil</h1>
+            <a href="Sistema de mensajeria.html" class="btn-mensajeria">💬 Abrir Mensajería</a>
+        </div>
+
+        <!-- Filtros de Navegación Prácticos -->
+        <div class="nav-filters">
+            <button class="btn-filter" onclick="filtrar('todos')">📋 Ver Todos</button>
+            <button class="btn-filter" style="color: var(--queja-color);" onclick="filtrar('Queja')">✍️ Quejas</button>
+            <button class="btn-filter" style="color: var(--sugerencia-color);" onclick="filtrar('Sugerencia')">💡 Sugerencias</button>
+        </div>
+
+        <!-- Espacio donde se renderizan las tarjetas -->
+        <div id="lista"></div>
+    </div>
+
+</div>
+
+<script>
+const PASSWORD = "107admin";
+let reportes = [];
+
+function entrar() {
+    let pass = document.getElementById("password").value.trim();
+
+    if (pass === PASSWORD) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+        cargar();
+    } else {
+        alert("Contraseña incorrecta");
+    }
+}
+
+function cargar() {
+    reportes = JSON.parse(localStorage.getItem("reportes")) || [];
+    mostrar(reportes);
+}
+
+function mostrar(lista) {
+    let contenedor = document.getElementById("lista");
+    contenedor.innerHTML = "";
+
+    if (lista.length === 0) {
+        contenedor.innerHTML = `<div class="no-data"><p>No se encontraron reportes o sugerencias registrados en la memoria.</p></div>`;
+        return;
+    }
+
+    lista.forEach((r, i) => {
+        let estiloCard = (r.tipo === 'Queja') ? 'queja-style' : 'sugerencia-style';
+        let badgeIcono = (r.tipo === 'Queja') ? '⚠️ Queja' : '💡 Sugerencia';
+
+        let bloqueMaestro = "";
+        if (r.categoria === "maestros" && r.maestro) {
+            bloqueMaestro = `
+                <div class="maestro-box">
+                    <span>👨‍🏫</span>
+                    <div><b>Profesor Involucrado:</b> ${r.maestro}</div>
+                </div>
+            `;
+        }
+
+        contenedor.innerHTML += `
+            <div class="card ${estiloCard}">
+                <div class="tipo">${badgeIcono}</div>
+                <p><b>Estudiante:</b> ${r.nombre}</p>
+                <p><b>Grupo:</b> ${r.grupo}</p>
+                <p><b>Categoría:</b> ${r.categoria}</p>
+                
+                ${bloqueMaestro}
+                
+                <p><b>Problema:</b> ${r.problema}</p>
+                <p><b>Descripción del suceso:</b> ${r.descripcion}</p>
+                
+                <div class="meta-info">
+                    <span class="fecha-text">📅 ${r.fecha}</span>
+                    <button class="delete" onclick="eliminar(${i})">Eliminar Registro</button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function eliminar(index) {
+    if (confirm("¿Estás seguro de que deseas eliminar este reporte permanentemente del sistema?")) {
+        reportes.splice(index, 1);
+        localStorage.setItem("reportes", JSON.stringify(reportes));
+        cargar();
+    }
+}
+
+function filtrar(tipo) {
+    if (tipo === "todos") {
+        mostrar(reportes);
+    } else {
+        let filtrados = reportes.filter(r => r.tipo === tipo);
+        mostrar(filtrados);
+    }
+}
+</script>
+
+</body>
+</html>

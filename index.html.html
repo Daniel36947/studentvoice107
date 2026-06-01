@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Voice 107</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- VARIABLES DE COLOR Y ESTILOS GLOBALES --- */
+:root {
+    --bg-main: #f4f6f9;
+    --primary: #0a58ca;
+    --primary-dark: #084298;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --text-dark: #212529;
+    --text-muted: #6c757d;
+    --white: #ffffff;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 15px 30px rgba(99, 102, 241, 0.2);
+    --radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-main);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- PANTALLA DE ACCESO OBLIGATORIO (LOGIN UNIFICADO) --- */
+.login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a58ca 0%, #6366f1 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-box {
+    background: var(--white);
+    padding: 35px;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.login-box h2 {
+    color: var(--primary);
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.login-box p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* Selector de Rol Estilo Switch Comercial */
+.role-selector {
+    display: flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.role-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.role-btn.active {
+    background: var(--white);
+    color: var(--primary);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* --- CONTENIDO PRINCIPAL (OCULTO AL INICIO) --- */
+.main-content {
+    display: none;
+}
+
+/* --- HEADER PREMIUM --- */
+.header {
+    width: 100%;
+    background: var(--white);
+    color: var(--text-dark);
+    padding: 15px 25px;
+    position: relative;
+    box-sizing: border-box;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo-header {
+    width: 60px;
+    height: auto;
+    border-radius: 8px;
+    margin-right: 15px;
+}
+
+.titulo-header {
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+.linea {
+    width: 2px;
+    height: 35px;
+    background: #e0e0e0;
+    margin: 0 15px;
+}
+
+.slogan-header {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.btn-admin {
+    color: var(--white);
+    text-decoration: none;
+    background: var(--primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 6px;
+    transition: var(--transition);
+}
+
+.btn-admin:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+/* --- MENÚ HAMBURGUESA --- */
+.menu-icon {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    color: var(--primary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.menu-icon:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.menu-desplegable {
+    display: none;
+    position: absolute;
+    top: 80px;
+    right: 25px;
+    background: var(--white);
+    width: 250px;
+    border-radius: var(--radius);
+    z-index: 1000;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.menu-desplegable p {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    transition: var(--transition);
+}
+
+.menu-desplegable p:hover {
+    background: #f4f6f9;
+    color: var(--primary);
+    padding-left: 25px;
+}
+
+.menu-desplegable p:last-child {
+    border-bottom: none;
+    background: #fff5f5;
+    color: #dc3545;
+}
+
+/* --- CONTENEDORES PRINCIPALES --- */
+.container {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* --- BOTONES DEL MENÚ DE INICIO --- */
+.menu button {
+    width: 100%;
+    padding: 18px;
+    margin: 15px 0;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--white);
+    color: var(--text-dark);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.menu button:hover {
+    background: var(--accent);
+    color: var(--white);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* --- FORMULARIOS --- */
+.formulario {
+    display: none;
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.formulario h2 {
+    margin-top: 0;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 12px 0;
+    box-sizing: border-box;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    background: #f8fafc;
+    transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* --- BOTONES DE ACCIÓN --- */
+button.enviar {
+    background: #10b981;
+    color: var(--white);
+    border: none;
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+button.enviar:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+button.volver {
+    background: transparent;
+    color: var(--text-muted);
+    border: 2px solid #e2e8f0;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+button.volver:hover {
+    background: #f1f5f9;
+    color: var(--text-dark);
+}
+
+/* --- NOTIFICACIONES Y ADVERTENCIAS --- */
+.mensaje {
+    display: none;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.advertencia {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+/* --- SECCIONES EXTRA --- */
+.seccion {
+    display: none;
+    background: var(--white);
+    padding: 35px;
+    margin: 40px auto;
+    max-width: 900px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.seccion h2 {
+    color: var(--primary);
+    font-weight: 700;
+    margin-top: 0;
+}
+
+.valores-lista {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.valores-lista li {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 14.5px;
+    color: #475569;
+    position: relative;
+    padding-left: 25px;
+}
+
+.valores-lista li::before {
+    content: "•";
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 22px;
+    position: absolute;
+    left: 0;
+    top: -4px;
+}
+
+.valores-lista li strong {
+    color: var(--text-dark);
+    display: block;
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+/* --- TABLA LIKERT --- */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    text-align: center;
+    font-size: 14px;
+}
+
+th {
+    background: #f8fafc;
+    color: var(--text-dark);
+    font-weight: 600;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 16px;
+    font-size: 13px;
+}
+
+td {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 16px;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+.pregunta {
+    text-align: left;
+    font-weight: 500;
+    color: var(--text-dark);
+    min-width: 250px;
+}
+
+input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; text-align: center; }
+    .linea { display: none; }
+    .logo-header { margin-right: 0; margin-bottom: 10px; }
+    .menu-icon { position: relative; right: auto; top: auto; transform: none; margin-top: 15px; text-align: center; }
+    .menu-icon:hover { transform: scale(1.1); }
+    .menu-desplegable { right: 50%; transform: translateX(50%); top: 190px; }
+    .seccion { margin: 20px 10px; padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1. PORTAL DE ACCESO OBLIGATORIO UNIFICADO (ALUMNOS / ADMINS) -->
+<div id="loginOverlay" class="login-overlay">
+    <div class="login-box">
+        <h2>Student Voice 107</h2>
+        <p>Selecciona tu rol e ingresa los datos de tu plantel</p>
+        
+        <!-- Switch de Rol -->
+        <div class="role-selector">
+            <button type="button" id="btnRolAlumno" class="role-btn active" onclick="cambiarRol('alumno')">Soy Alumno</button>
+            <button type="button" id="btnRolAdmin" class="role-btn" onclick="cambiarRol('admin')">Soy Administrador</button>
+        </div>
+        
+        <select id="loginMunicipio" required>
+            <option value="">Selecciona tu Municipio</option>
+            <option value="Chimalhuacán">Chimalhuacán</option>
+        </select>
+
+        <select id="loginPlantel" required>
+            <option value="">Selecciona tu Plantel</option>
+            <option value="Conalep 107">Conalep 107</option>
+        </select>
+
+        <!-- Campo Dinámico según rol -->
+        <input type="text" id="loginIdentificador" placeholder="Matrícula del alumno" required>
+        
+        <input type="text" id="loginNombre" placeholder="Nombre completo" required>
+
+        <button class="enviar" style="margin-top: 10px;" onclick="procesarAcceso()">Ingresar al Entorno Privado</button>
+    </div>
+</div>
+
+<!-- 2. INTERFAZ PRIVADA DE ALUMNOS (SE ACTIVA SOLO SI ENTRA COMO ALUMNO) -->
+<div id="mainContent" class="main-content">
+
+    <div class="header">
+        <div class="header-content">
+            <img src="logo.jpeg.JPEG" class="logo-header" alt="Logo">
+            
+            <div>
+                <div class="titulo-header">Student Voice 107</div>
+                <div class="btn-container">
+                    <a href="admin.html" class="btn-admin">Página para administradores</a>
+                </div>
+            </div>
+
+            <div class="linea"></div>
+
+            <div>
+                <div class="slogan-header" id="subtituloPrivado">Tu voz impulsa el cambio</div>
+            </div>
+        </div>
+
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+        <div id="menuDrop" class="menu-desplegable">
+            <p onclick="mostrarSeccion('seguridad')">Seguridad</p>
+            <p onclick="mostrarSeccion('valores')">Valores</p>
+            <p onclick="mostrarSeccion('mision')">Misión</p>
+            <p onclick="mostrarSeccion('vision')">Visión</p>
+            <p onclick="mostrarSeccion('objetivo')">Objetivo</p>
+            <p onclick="mostrarSeccion('likert')">Escala De Likert</p>
+            <p onclick="volverInicio()">⬅ Volver al inicio</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="menu" id="menu">
+            <button onclick="abrirFormulario('Queja')">✍️ Registrar Queja</button>
+            <button onclick="abrirFormulario('Sugerencia')">💡 Enviar Sugerencia</button>
+        </div>
+
+        <div class="formulario" id="formulario">
+            <h2 id="titulo"></h2>
+
+            <input type="text" id="grupo" placeholder="Grupo (Ej. 107)">
+
+            <select id="categoria" onchange="cargarProblemas()">
+                <option value="">Selecciona una Categoría</option>
+                <option value="maestros">Maestros</option>
+                <option value="instalaciones">Instalaciones</option>
+                <option value="companeros">Compañeros</option>
+            </select>
+
+            <select id="maestro" style="display:none;">
+                <option value="">Selecciona un maestro</option>
+                <option>Jimenez Jarquin Jesus Gerardo</option>
+                <option>Arellano Justo Jorge Justo</option>
+                <option>Ortega Aguilar Ma. Paulina</option>
+                <option>Corona Solis Raul</option>
+                <option>Castillo Vargas Julio Agustin</option>
+                <option>Gomez Cruz Juan David</option>
+                <option>Martinez Jimenez Alejandra</option>
+                <option>Herrera Flores Juana Angelica</option>
+                <option>Hernandez Mariano Cristina</option>
+                <option>Muñoz Morales Ivvone</option>
+                <option>Castro Uribe Martha Claudia</option>
+                <option>Rodriguez Estrada Ana Karen</option>
+                <option>Hernandez Espitia Elvia Maria</option>
+                <option>Titla Berrocal Luis Angel</option>
+                <option>Ramirez Quintero Ricardo</option>
+                <option>Barrera Nolasco Abad</option>
+                <option>Ruiz Ramirez Homero</option>
+                <option>Flores Suares Diana Guadalupe</option>
+                <option>Mejia Ferreira Ana Lilia</option>
+                <option>Hernandez Araiza Secundino</option>
+                <option>Lopez Hernandez Nicte</option>
+                <option>Velazquez Vargas Guadalupe</option>
+                <option>Espinoza Duran Francisco</option>
+                <option>Roman Rosas Silvia</option>
+                <option>Hernandez Gonzales Noe</option>
+            </select>
+
+            <select id="problema">
+                <option value="">Selecciona el Problema</option>
+            </select>
+
+            <textarea id="descripcion" placeholder="Escribe detalladamente tu situación aquí..."></textarea>
+
+            <div class="advertencia">
+                <strong>Aviso Legal:</strong> Difamar a una persona, es decir, hacer acusaciones falsas que dañen su reputación, puede constituir un delito. De acuerdo con el Código Penal Federal (artículo 247) este tipo de conductas puede tener consecuencias legales graves. Evita hacer acusaciones sin pruebas.
+            </div>
+
+            <button class="enviar" onclick="enviar()">Enviar Reporte</button>
+            <button class="volver" onclick="volver()">Volver al Menú</button>
+
+            <div class="mensaje" id="mensaje"></div>
+        </div>
+    </div>
+
+    <!-- SECCIONES INFORMATIVAS -->
+    <div class="seccion" id="likert">
+        <h2 style="text-align:center; color:var(--primary); font-weight:700; margin-bottom:10px;">Escala de Likert</h2>
+        <p style="text-align:center; margin-bottom:30px; color:var(--text-muted); font-size:14px;">
+            Evalúa el sistema de quejas y sugerencias seleccionando la opción que mejor represente tu opinión.
+        </p>
+
+        <div class="table-responsive">
+            <table>
+                <!-- Contenido Likert intacto -->
+                <thead>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>1<br><small style="font-weight:normal; font-size:10px;">Total desacuerdo</small></th>
+                        <th>2<br><small style="font-weight:normal; font-size:10px;">En desacuerdo</small></th>
+                        <th>3<br><small style="font-weight:normal; font-size:10px;">Neutral</small></th>
+                        <th>4<br><small style="font-weight:normal; font-size:10px;">De acuerdo</small></th>
+                        <th>5<br><small style="font-weight:normal; font-size:10px;">Total de acuerdo</small></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="pregunta">El sistema Student Voice 107 es fácil de utilizar.</td>
+                        <td><input type="radio" name="p1"></td><td><input type="radio" name="p1"></td><td><input type="radio" name="p1"></td><td><input type="radio" name="p1"></td><td><input type="radio" name="p1"></td>
+                    </tr>
+                    <tr>
+                        <td class="pregunta">Me siento seguro al expresar una queja o sugerencia.</td>
+                        <td><input type="radio" name="p2"></td><td><input type="radio" name="p2"></td><td><input type="radio" name="p2"></td><td><input type="radio" name="p2"></td><td><input type="radio" name="p2"></td>
+                    </tr>
+                    <tr>
+                        <td class="pregunta">Las quejas estudiantiles deberían tomarse más en cuenta.</td>
+                        <td><input type="radio" name="p3"></td><td><input type="radio" name="p3"></td><td><input type="radio" name="p3"></td><td><input type="radio" name="p3"></td><td><input type="radio" name="p3"></td>
+                    </tr>
+                    <tr>
+                        <td class="pregunta">La plataforma ayuda a mejorar la comunicación escolar.</td>
+                        <td><input type="radio" name="p4"></td><td><input type="radio" name="p4"></td><td><input type="radio" name="p4"></td><td><input type="radio" name="p4"></td><td><input type="radio" name="p4"></td>
+                    </tr>
+                    <tr>
+                        <td class="pregunta">Recomendaría Student Voice 107 a otros estudiantes.</td>
+                        <td><input type="radio" name="p5"></td><td><input type="radio" name="p5"></td><td><input type="radio" name="p5"></td><td><input type="radio" name="p5"></td><td><input type="radio" name="p5"></td>
+                    </tr>
+                    <tr>
+                        <td class="pregunta">El sistema permite expresar opiniones libremente.</td>
+                        <td><input type="radio" name="p6"></td><td><input type="radio" name="p6"></td><td><input type="radio" name="p6"></td><td><input type="radio" name="p6"></td><td><input type="radio" name="p6"></td>
+                    </tr>
+                    <tr>
+                        <td class="pregunta">Considero importante que existan plataformas estudiantiles como esta.</td>
+                        <td><input type="radio" name="p7"></td><td><input type="radio" name="p7"></td><td><input type="radio" name="p7"></td><td><input type="radio" name="p7"></td><td><input type="radio" name="p7"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <button class="enviar" style="margin-top:25px;" onclick="volverInicio()">Enviar respuestas</button>
+    </div>
+    <div class="seccion" id="valores">
+        <h2>✨ Valores</h2>
+        <ul class="valores-lista">
+            <li><strong>Transparencia</strong>Se promueve un proceso claro en la recepción, análisis y seguimiento de quejas y sugerencias, permitiendo que los estudiantes de todas las instituciones educativas afiliadas a Student Voice 107 tengan visibilidad sobre el impacto de su participación</li>
+            <li><strong>Respeto</strong> Se garantiza que todas las opiniones sean escuchadas y tratadas con seriedad, sin discriminación, fomentando un ambiente de convivencia sana en cada institución.</li>
+            <li><strong>Confidencialidad</strong> Se protege la identidad de los usuarios cuando sea necesario, generando confianza para que los estudiantes puedan expresarse libremente sin temor a represalias.</li>
+            <li><strong>Participación estudiantil</strong> Se impulsa la intervención activa de los estudiantes en la mejora de su entorno académico, promoviendo una cultura de opinión y cambio en las instituciones integradas a la plataforma.</li>
+            <li> <strong> Responsabilidad</strong> La plataforma fomenta el compromiso tanto de los estudiantes como de las administraciones para dar seguimiento real a las problemáticas planteadas. </li>
+            <li> <strong>Compromiso con la mejora continua</strong>Se busca generar cambios constantes y medibles en las instituciones, utilizando las opiniones como base para la toma de decisiones. </li>
+            <li> <strong>Accesibilidad</strong>Se diseña una plataforma fácil de usar, disponible para cualquier estudiante dentro de las instituciones afiliadas. </li>
+            <li> <strong> Objetividad </strong> Las quejas y sugerencias se analizan de forma imparcial, priorizando el bienestar colectivo sobre intereses individuales. </li>
+        </ul>
+        <button class="volver" onclick="volverInicio()">Volver al Inicio</button>
+    </div>
+
+    <div class="seccion" id="mision">
+        <h2>🎯 Misión</h2>
+        <p>Brindar a los estudiantes de la escuela un espacio digital seguro, accesible y confiable donde puedan expresar libremente sus ideas, inquietudes y problemáticas. La página busca fomentar la comunicación, el respeto y el apoyo entre los estudiantes, permitiendo que sus voces sean escuchadas y contribuyendo a mejorar su bienestar académico, emocional y social dentro de la comunidad escolar.</p>
+        <button class="volver" onclick="volverInicio()">Volver al Inicio</button>
+    </div>
+
+    <div class="seccion" id="vision">
+        <h2>👁️ Visión</h2>
+        <p>Ser una plataforma estudiantil reconocida a nivel estudiantil por promover la participación, el diálogo y la confianza entre los estudiantes, ayudando a identificar problemáticas y generando soluciones que fortalezcan un ambiente escolar más justo, comprensivo y colaborativo</p>
+        <button class="volver" onclick="volverInicio()">Volver al Inicio</button>
+    </div>
+
+    <div class="seccion" id="objetivo">
+        <h2>📈 Objetivo</h2>
+        <p>Crear un espacio digital donde los estudiantes puedan expresar libremente sus opiniones, compartir recomendaciones y plantear quejas sobre su experiencia en la escuela, con el fin de identificar áreas de mejora y fomentar un ambiente escolar más cómodo, inclusivo y respetuoso. La página busca dar voz a los alumnos y contribuir a generar cambios positivos mediante la escucha activa y la participación estudiantil.</p>
+        <button class="volver" onclick="volverInicio()">Volver al Inicio</button>
+    </div>
+</div>
+
+<script>
+let tipoSeleccionado = "";
+let rolActual = "alumno"; // 'alumno' o 'admin'
+let sessionDatos = { municipio: "", plantel: "", identificador: "", nombre: "" };
+
+const problemas = {
+    maestros: ["Falta de respeto", "No explica", "Llega tarde"],
+    instalaciones: ["Baños", "Patio", "Cafetería"],
+    companeros: ["Bullying", "Robo", "Molestias"]
+};
+
+// Cambiar dinámicamente entre Alumno y Administrador en la pantalla de carga
+function cambiarRol(rol) {
+    rolActual = rol;
+    let inputID = document.getElementById("loginIdentificador");
+    let btnAlumno = document.getElementById("btnRolAlumno");
+    let btnAdmin = document.getElementById("btnRolAdmin");
+
+    if (rol === "alumno") {
+        btnAlumno.classList.add("active");
+        btnAdmin.classList.remove("active");
+        inputID.placeholder = "Matrícula del alumno";
+    } else {
+        btnAdmin.classList.add("active");
+        btnAlumno.classList.remove("active");
+        inputID.placeholder = "Código de Administrador";
+    }
+}
+
+// Procesar el botón de ingreso institucional
+function procesarAcceso() {
+    let muni = document.getElementById("loginMunicipio").value;
+    let lan = document.getElementById("loginPlantel").value;
+    let ident = document.getElementById("loginIdentificador").value.trim();
+    let nom = document.getElementById("loginNombre").value.trim();
+
+    if(!muni || !lan || !ident || !nom) {
+        alert("Por favor, llene todos los campos obligatorios correspondientes a su rol.");
+        return;
+    }
+
+    // Guardar datos en la sesión activa
+    sessionDatos.municipio = muni;
+    sessionDatos.plantel = lan;
+    sessionDatos.identificador = ident;
+    sessionDatos.nombre = nom;
+
+    if (rolActual === "admin") {
+        // Simular redirección al panel privado de administración enviando los datos limpios por URL
+        alert(`¡Acceso Autorizado como Administrador!\nRedirigiendo al entorno privado de ${lan} - Municipio ${muni}.`);
+        window.location.href = `admin.html?plantel=${encodeURIComponent(lan)}&municipio=${encodeURIComponent(muni)}&admin=${encodeURIComponent(nom)}`;
+    } else {
+        // Flujo regular del estudiante
+        document.getElementById("subtituloPrivado").innerHTML = `Entorno Privado Estudiantil: <strong>${lan} (${muni})</strong>`;
+        document.getElementById("loginOverlay").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+    }
+}
+
+function toggleMenu(){
+    let menu = document.getElementById("menuDrop");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+function abrirFormulario(tipo){
+    ocultarSecciones();
+    tipoSeleccionado = tipo;
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("formulario").style.display = "block";
+    document.getElementById("titulo").innerText = "Registrar " + tipo;
+    document.getElementById("mensaje").style.display = "none";
+}
+
+function volver(){
+    document.getElementById("menu").style.display = "block";
+    document.getElementById("formulario").style.display = "none";
+}
+
+function cargarProblemas(){
+    let cat = document.getElementById("categoria").value;
+    let select = document.getElementById("problema");
+    let maestroSelect = document.getElementById("maestro");
+
+    select.innerHTML = "<option value=''>Selecciona el Problema</option>";
+    maestroSelect.style.display = (cat === "maestros") ? "block" : "none";
+
+    if(problemas[cat]){
+        problemas[cat].forEach(p => {
+            let op = document.createElement("option");
+            op.textContent = p;
+            op.value = p;
+            select.appendChild(op);
+        });
+    }
+}
+
+function enviar(){
+    let cat = document.getElementById("categoria").value;
+    let grupoVal = document.getElementById("grupo").value.trim();
+    let problemaVal = document.getElementById("problema").value;
+    let descVal = document.getElementById("descripcion").value.trim();
+    let maestroVal = document.getElementById("maestro").value;
+
+    if(!cat || !problemaVal || !descVal){
+        alert("Por favor completa los campos requeridos (Categoría, Problema y Descripción).");
+        return;
+    }
+    if(cat === "maestros" && !maestroVal){
+        alert("Por favor selecciona un maestro.");
+        return;
+    }
+
+    if(!confirm("¿Confirmas que toda la información ingresada es real?")) return;
+
+    let actuales = JSON.parse(localStorage.getItem("reportes")) || [];
+    let hoy = new Date();
+    let fechaFormateada = hoy.toLocaleDateString('es-MX') + " " + hoy.toLocaleTimeString('es-MX', {hour: '2-digit', minute:'2-digit'});
+
+    let nuevoReporte = {
+        tipo: tipoSeleccionado, 
+        nombre: sessionDatos.nombre,
+        matricula: sessionDatos.identificador,
+        plantel: sessionDatos.plantel,
+        municipio: sessionDatos.municipio,
+        grupo: grupoVal || "N/A",
+        categoria: cat,
+        maestro: cat === "maestros" ? maestroVal : "",
+        problema: problemaVal,
+        descripcion: descVal,
+        fecha: fechaFormateada
+    };
+
+    actuales.push(nuevoReporte);
+    localStorage.setItem("reportes", JSON.stringify(actuales));
+
+    let mensajeDiv = document.getElementById("mensaje");
+    let textoAlerta = "<strong>✅ ¡Enviado con éxito!</strong><br>Tu reporte ha sido registrado de manera privada y confidencial.";
+    
+    if(cat === "maestros") {
+        textoAlerta += `<br><span style="display:block; margin-top:5px; font-size:12px; color:#047857;">El reporte ha sido asignado hacia el profesor: <strong>${maestroVal}</strong>.</span>`;
+    }
+    
+    mensajeDiv.innerHTML = textoAlerta;
+    mensajeDiv.style.display = "block";
+
+    document.getElementById("grupo").value = "";
+    document.getElementById("categoria").value = "";
+    document.getElementById("descripcion").value = "";
+    document.getElementById("maestro").style.display = "none";
+    document.getElementById("maestro").value = "";
+    document.getElementById("problema").innerHTML = "<option value=''>Selecciona el Problema</option>";
+}
+
+function ocultarSecciones(){
+    let secciones = document.querySelectorAll(".seccion");
+    secciones.forEach(sec => { sec.style.display = "none"; });
+}
+
+function mostrarSeccion(id){
+    ocultarSecciones();
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("formulario").style.display = "none";
+    document.getElementById(id).style.display = "block";
+    document.getElementById("menuDrop").style.display = "none";
+}
+
+function volverInicio(){
+    ocultarSecciones();
+    document.getElementById("menu").style.display = "block";
+    document.getElementById("formulario").style.display = "none";
+    document.getElementById("menuDrop").style.display = "none";
+}
+</script>
+
+</body>
+</html>

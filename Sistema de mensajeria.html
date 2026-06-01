@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Mensajería Institucional - SV107</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-main: #0b141a;       /* Fondo oscuro estilo WhatsApp */
+    --bg-card: #111b21;       /* Contenedores oscuros */
+    --bg-chat: #0b141a;
+    --primary: #00a884;       /* Verde WhatsApp Institucional */
+    --primary-hover: #008f72;
+    --text-main: #e9edef;
+    --text-muted: #8696a0;
+    --msg-in: #202c33;        /* Mensaje recibido */
+    --msg-out: #005c4b;       /* Mensaje enviado */
+    --border: #222e35;
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+}
+
+/* --- LOGIN --- */
+.login-box {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    max-width: 400px;
+    margin: 80px auto 0 auto;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.login-box h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #2a3942;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-block {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+}
+
+.btn-block:hover {
+    background: var(--primary-hover);
+}
+
+/* --- INTERFAZ PANEL (WHATSAPP STYLE) --- */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+@media(min-width: 768px) {
+    .dashboard {
+        grid-template-columns: 320px 1fr;
+    }
+}
+
+.panel-side {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    height: fit-content;
+}
+
+.panel-main {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 550px;
+}
+
+.chat-header {
+    background: #202c33;
+    padding: 15px 20px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header .badge {
+    background: var(--primary);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: white;
+}
+
+/* --- ÁREA DE MENSAJES --- */
+.chat-logs {
+    flex: 1;
+    padding: 20px;
+    background: var(--bg-chat);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Burbujas Estilo WhatsApp */
+.msg-bubble {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.msg-bubble.out {
+    background: var(--msg-out);
+    align-self: flex-end;
+    border-top-right-radius: 0;
+}
+
+.msg-bubble.in {
+    background: var(--msg-in);
+    align-self: flex-start;
+    border-top-left-radius: 0;
+}
+
+.msg-meta {
+    font-size: 10px;
+    color: #a6b6c0;
+    margin-top: 4px;
+    text-align: right;
+    display: block;
+}
+
+.msg-origin {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    display: block;
+}
+
+.msg-origin.empresa-tag { color: #53bdeb; }
+.msg-origin.plantel-tag { color: #f59e0b; }
+
+/* --- CONTROLES DE ENVÍO --- */
+.chat-footer {
+    background: #202c33;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.chat-footer textarea {
+    margin-bottom: 0;
+    resize: none;
+    height: 45px;
+    background: #2a3942;
+    border: none;
+}
+
+.btn-send {
+    background: var(--primary);
+    color: white;
+    height: 45px;
+    width: 45px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.btn-send:hover {
+    transform: scale(1.05);
+}
+
+.btn-logout {
+    background: #ea580c;
+    color: white;
+    font-size: 12px;
+    padding: 6px 12px;
+    margin-top: 15px;
+    width: 100%;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div id="loginSection" class="login-box">
+        <h1>🔒 Acceso Corporativo</h1>
+        <div class="subtitle">Solo Personal Autorizado y Directivos</div>
+        
+        <h3>Identificación de Rol</h3>
+        <select id="userRole">
+            <option value="empresa">Administración Global (Empresa)</option>
+            <option value="Conalep_107">Directivo - Conalep 107</option>
+        </select>
+        
+        <input type="password" id="accessPassword" placeholder="Contraseña de Seguridad">
+        <button class="btn-block" onclick="login()">Ingresar al Sistema</button>
+    </div>
+
+    <div id="messengerDashboard" style="display:none;">
+        <h1>💬 SV Messenger</h1>
+        <div class="subtitle" id="sessionBadge">Sesión Iniciada</div>
+
+        <div class="dashboard">
+            
+            <div class="panel-side">
+                <div id="areaEnvioEmpresa">
+                    <h3 style="margin-top:0; color: var(--primary);">📤 Canales de la Empresa</h3>
+                    <p style="font-size:13px; color: var(--text-muted);">Chat directo y bidireccional con los líderes del Plantel 107.</p>
+                </div>
+                
+                <div id="infoDirectivo" style="display:none;">
+                    <h3 style="margin-top:0; color: var(--primary);">📥 Canales del Plantel</h3>
+                    <p style="font-size:13px; color: var(--text-muted);">Línea directa con la Dirección General Corporativa. Use el chat para enviar dudas o reportes corporativos.</p>
+                </div>
+
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión Segura</button>
+            </div>
+
+            <div class="panel-main">
+                <div class="chat-header">
+                    <span id="chatTitle">Canal Oficial de Comunicación</span>
+                    <span class="badge" id="rolBadge">Admin</span>
+                </div>
+
+                <div class="chat-logs" id="chatLogs"></div>
+
+                <div class="chat-footer" id="chatFooter">
+                    <textarea id="txtMensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+                    <button class="btn-send" onclick="enviarMensaje()">➔</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+// LAS CONTRASEÑAS ACTUALIZADAS
+const CLAVES = {
+    empresa: "student107",        // Nueva clave solicitada para Empresa
+    Conalep_107: "107auto"  // Clave del Plantel
+};
+
+let sesionActual = { rol: "", nombreVisual: "" };
+let baseMensajes = [];
+
+function login() {
+    let rolSeleccionado = document.getElementById("userRole").value;
+    let claveIngresada = document.getElementById("accessPassword").value;
+
+    if(claveIngresada === CLAVES[rolSeleccionado]) {
+        sesionActual.rol = rolSeleccionado;
+        sesionActual.nombreVisual = document.getElementById("userRole").options[document.getElementById("userRole").selectedIndex].text;
+        
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("messengerDashboard").style.display = "block";
+        document.getElementById("sessionBadge").innerText = `Conectado como: ${sesionActual.nombreVisual}`;
+        document.getElementById("rolBadge").innerText = rolSeleccionado === "empresa" ? "Empresa Global" : "Conalep 107";
+
+        if(sesionActual.rol === "empresa") {
+            document.getElementById("areaEnvioEmpresa").style.display = "block";
+            document.getElementById("infoDirectivo").style.display = "none";
+        } else {
+            document.getElementById("areaEnvioEmpresa").style.display = "none";
+            document.getElementById("infoDirectivo").style.display = "block";
+        }
+
+        cargarChatLogs();
+    } else {
+        alert("🔒 Acceso Denegado: Contraseña incorrecta para el rol seleccionado.");
+    }
+}
+
+function cargarChatLogs() {
+    baseMensajes = JSON.parse(localStorage.getItem("sv_comunicados_107")) || [];
+    let contenedor = document.getElementById("chatLogs");
+    contenedor.innerHTML = "";
+
+    if(baseMensajes.length === 0) {
+        contenedor.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:13px; margin-top:20px;">No hay mensajes en este chat. ¡Comienza la conversación!</div>`;
+        return;
+    }
+
+    baseMensajes.forEach(m => {
+        // Lógica de burbujas: Si yo envié el mensaje, se va a la derecha (out), si lo envió el otro, a la izquierda (in)
+        let orientacion = (m.origen === sesionActual.rol) ? "out" : "in";
+        
+        // Configuración de la etiqueta de identificación del remitente
+        let tagClase = (m.origen === "empresa") ? "empresa-tag" : "plantel-tag";
+        let tagNombre = (m.origen === "empresa") ? "🏢 Dirección General" : "📍 Conalep 107";
+
+        contenedor.innerHTML += `
+            <div class="msg-bubble ${orientacion}">
+                <span class="msg-origin ${tagClase}">${tagNombre}</span>
+                <div>${m.texto}</div>
+                <span class="msg-meta">${m.hora}</span>
+            </div>
+        `;
+    });
+
+    contenedor.scrollTop = contenedor.scrollHeight;
+}
+
+function enviarMensaje() {
+    let txt = document.getElementById("txtMensaje").value.trim();
+    if(!txt) return;
+
+    let hoy = new Date();
+    let horaFormateada = hoy.toLocaleTimeString('es-MX', {hour: '2-digit', minute:'2-digit'}) + " - " + hoy.toLocaleDateString('es-MX');
+
+    let nuevoMensaje = {
+        origen: sesionActual.rol, // Registra quién lo envía de forma automática
+        texto: txt,
+        hora: horaFormateada
+    };
+
+    baseMensajes.push(nuevoMensaje);
+    localStorage.setItem("sv_comunicados_107", JSON.stringify(baseMensajes));
+
+    document.getElementById("txtMensaje").value = "";
+    cargarChatLogs();
+}
+
+function logout() {
+    sesionActual = { rol: "", nombreVisual: "" };
+    document.getElementById("accessPassword").value = "";
+    document.getElementById("loginSection").style.display = "block";
+    document.getElementById("messengerDashboard").style.display = "none";
+}
+
+// Actualización automática (cada 2 segundos) para que ambas partes vean los textos nuevos al instante
+setInterval(() => {
+    if(document.getElementById("messengerDashboard").style.display === "block") {
+        cargarChatLogs();
+    }
+}, 2000);
+</script>
+
+</body>
+</html>
